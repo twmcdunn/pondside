@@ -113,6 +113,9 @@ struct ScoreSetupView: View {
                     Label(page.rawValue, systemImage: page.symbol).tag(page)
                 }
                 .listStyle(.sidebar)
+                // The panel rarely takes the keyboard, and a sidebar in a window
+                // without it dims its rows as if they were disabled.
+                .environment(\.controlActiveState, .key)
                 .frame(width: 170)
                 Divider()
                 Group {

@@ -60,6 +60,9 @@ struct EngravingSettingsView: View {
                     Text(group)
                 }
                 .listStyle(.sidebar)
+                // The panel rarely takes the keyboard, and a sidebar in a window
+                // without it dims its rows as if they were disabled.
+                .environment(\.controlActiveState, .key)
                 .frame(width: 170)
                 Divider()
                 Form {
