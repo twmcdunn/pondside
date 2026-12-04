@@ -296,7 +296,11 @@ private struct CoverPage: View {
             }
             if model.sections.contains(.cover) {
                 Section {
-                    Button { model.onCoverImage() } label: { Label("Draw Cover Image…", systemImage: "sparkles") }
+                    Button { model.onCoverImage() } label: {
+                        Label { Text("Draw Cover Image…") } icon: {
+                            Image(systemName: "sparkles").foregroundStyle(Color(nsColor: Theme.accent))
+                        }
+                    }
                         .help("Describe an image in your own words; the agent draws it on the cover (␣ f c)")
                 } footer: {
                     Text("Describe it in words; the agent draws it in LilyPond, and ⌘Z takes it back.")

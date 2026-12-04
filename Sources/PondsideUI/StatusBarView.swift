@@ -407,6 +407,7 @@ final class StatusBarView: NSView {
     /// `text` in `attributes`, with SMuFL's private-use characters in Bravura.
     static func withMusic(_ text: String, attributes: [NSAttributedString.Key: Any]) -> NSAttributedString {
         let s = NSMutableAttributedString(string: text, attributes: attributes)
+        sparkles(in: s, attributes: attributes)
         guard let bravura else { return s }
         let ns = text as NSString
         var i = 0
@@ -418,6 +419,24 @@ final class StatusBarView: NSView {
             i = r.upperBound
         }
         return s
+    }
+
+    /// ✨ in a hint draws as the SF sparkles in Pondside's accent, at the
+    /// text's size, in place of the colour emoji.
+    private static func sparkles(in s: NSMutableAttributedString, attributes: [NSAttributedString.Key: Any]) {
+        let font = attributes[.font] as? NSFont ?? Theme.secondaryFont
+        let config = NSImage.SymbolConfiguration(pointSize: font.pointSize, weight: .regular)
+            .applying(NSImage.SymbolConfiguration(paletteColors: [Theme.accent]))
+        guard let image = NSImage(systemSymbolName: "sparkles", accessibilityDescription: "sparkles")?.withSymbolConfiguration(config)
+        else { return }
+        while case let r = (s.string as NSString).range(of: "✨"), r.location != NSNotFound {
+            let attachment = NSTextAttachment()
+            attachment.image = image
+            attachment.bounds = NSRect(x: 0, y: font.descender + 1, width: image.size.width, height: image.size.height)
+            let a = NSMutableAttributedString(attachment: attachment)
+            a.addAttributes(attributes, range: NSRange(location: 0, length: a.length))
+            s.replaceCharacters(in: r, with: a)
+        }
     }
 
     /// The chord hint bar: what was typed, and every key that can follow
