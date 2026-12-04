@@ -268,8 +268,9 @@ final class PondsideAppDelegate: NSObject, NSApplicationDelegate, NSMenuItemVali
         case "help.about": showAbout(nil)
         case "help.manual": ManualWindowController.shared.show()
         case "help.discoveries":
-            guard let url = try? Discoveries.ensureGlobal() else { NSSound.beep(); return }
-            NSWorkspace.shared.open(url)
+            let score = (NSApp.mainWindow?.windowController ?? NSApp.orderedWindows.first { $0.windowController is DocumentWindowController }?.windowController)
+                as? DocumentWindowController
+            if let score { score.showDiscoveries() } else { DiscoveriesWindowController.shared.show() }
         case "help.settings": SettingsWindowController.shared.show()
         case "help.checkUpdates": Updater.shared.checkNow()
         default: NSSound.beep()

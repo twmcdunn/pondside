@@ -620,6 +620,9 @@ between the events around it; don't shorten a neighbour to make room.
 The `## ` heading is the title (one per discovery; `discovery_note` with
 the same title replaces it), the next line its role (`graphics`, `patch`
 or `any`), tags and date. Text before the first entry is kept as written.
+The composer reads and edits both files in the Lexicon pane's Discoveries
+tab (Help › Agent Discoveries), which writes through the same
+`Discoveries.write` as `discovery_note`.
 
 `query` pitches are absolute Dutch names (`c'` is middle C) in any input
 language, with `\relative` and chord-repeat (`q`) resolved. `character` is

@@ -165,8 +165,9 @@ Every agent change is one undo: <kbd>⌘Z</kbd> (or <kbd>␣ e z</kbd>) puts the
 </ul>
 <p>Requests made while an agent works wait in a queue and run in turn. The agent log (<kbd>⌘⌥A</kbd>) shows every request,
 tool call and error. Each agent keeps a conversation between requests; Edit › New Agent Conversation starts afresh.</p>
-<div class="tip">Agents record what they learn about LilyPond and SuperCollider in <b>Help › Agent Discoveries</b>
-and in <code>pondside-discoveries.md</code> beside the score, so the next request starts wiser.</div>
+<div class="tip">Agents record what they learn about LilyPond and SuperCollider as discoveries, for all scores and in
+<code>pondside-discoveries.md</code> beside the score, so the next request starts wiser. Read and edit them in
+<b>Help › Agent Discoveries</b> (the Lexicon pane's Discoveries tab).</div>
 
 <h2 id="setup">Score Setup: staves, cover, notes and legend</h2>
 <p><b>File › Score Setup…</b> <kbd>⌘⇧U</kbd> is a floating panel with four pages. Text fields write when you press Return
@@ -259,6 +260,11 @@ every 30 seconds and on open and close, in a history of its own (never your git 
 <p>The Lexicon is Pondside's library of notation and electronics: graphics, contemporary symbols and SuperCollider effects, each with
 an example and parameters. The Lexicon pane searches it, previews an entry and inserts it. Entries the score uses are written into
 <code>lexicon.ily</code> in the project. New entries the agent proposes wait for you to accept them.</p>
+<p>The pane has three tabs. <b>Graphics</b> is the notation Lexicon. <b>SuperCollider</b> lists the effects and pattern parts the
+patch agent uses, with their parameters, usage and code. <b>Discoveries</b> holds what the agents found out, for this score and for
+all scores: select one to edit its title, which agent reads it (Role), tags and text, then <b>Save</b> (<kbd>⌘S</kbd>);
+<b>+</b> adds one, <b>More</b> moves it between this score and all scores. An agent's new note appears as it is written.
+<b>Help › Agent Discoveries</b> opens this tab.</p>
 
 <h2 id="export">Exporting</h2>
 <p><b>Export PDF…</b> <kbd>⌘E</kbd> engraves a PDF for performers. The mockup and the mix export as WAV or MP3 from the File menu.</p>

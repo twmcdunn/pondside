@@ -308,7 +308,7 @@ public enum CommandCatalog {
         CommandSpec("help.context", "What Can I Do Here?", "Every action for the current selection, with its keys",
                     category: "Help", chords: ["?"], shortcut: KeyStroke("/", .command)),
         CommandSpec("help.keys", "All Keys", "Every command and its keys", category: "Help", chords: ["hk"]),
-        CommandSpec("help.discoveries", "Agent Discoveries", "Open what the agents found out about LilyPond, SuperCollider and Pondside (the global discoveries file)",
+        CommandSpec("help.discoveries", "Agent Discoveries", "What the agents found out about LilyPond, SuperCollider, Pondside and this score, to read and edit (the Lexicon pane's Discoveries tab)",
                     category: "Help", chords: ["hd"]),
         CommandSpec("help.settings", "Settings…", "Pondside's own settings: the agent, appearance, the command-line tool",
                     category: "Help", shortcut: KeyStroke(",", .command)),

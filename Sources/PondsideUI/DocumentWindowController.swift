@@ -7745,6 +7745,12 @@ extension DocumentWindowController: CommandResponder, NSMenuItemValidation {
         applyLayout(l)
     }
 
+    /// Help › Agent Discoveries: the Lexicon pane's Discoveries tab.
+    func showDiscoveries() {
+        lexiconBrowser.model.tab = .discoveries
+        revealPane(.lexicon)
+    }
+
     private func revealPane(_ content: PaneContent) {
         syncFocusedPane()
         var layout = panes.layout

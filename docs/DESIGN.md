@@ -371,8 +371,14 @@ emit     = "onset"
 - **Drafts:** a fourth scope, `Lexicon/drafts/`, for entries an agent
   proposed. They are usable at once and accepted (`pondside lexicon promote`,
   or the Lexicon pane) or discarded by a person.
-- **The Lexicon pane:** search, params, README, an engraved preview, accept
-  or discard drafts, insert a graphic over the selection.
+- **The Lexicon pane:** three tabs. Graphics: search, params, README, an
+  engraved preview, accept or discard drafts, insert a graphic over the
+  selection. SuperCollider: the SC Lexicon, read only (params, usage,
+  README, `impl.scd`). Discoveries: the score's and the global discoveries
+  (docs/API.md, "Discoveries"), edited per entry through the agents' own
+  writer and watched so an agent's note appears at once. Help › Agent
+  Discoveries opens that tab, or a window of the global file with no score
+  open.
 - **The version lock:** `pondside lexicon lock` writes a
   `%% pondside-lexicon-lock` comment block; `check` reports drift.
 - **Sound params in cues.json:** the hidden cue event carries the entry, its
