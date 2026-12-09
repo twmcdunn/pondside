@@ -224,6 +224,11 @@ final class PaneTests: XCTestCase {
         XCTAssertTrue(three.collapsed.isEmpty, "adding a pane opens them all")
     }
 
+    func testFirstLaunchOpensSuperColliderLeftOfTheScore() {
+        XCTAssertEqual(PaneLayout.initial.contents, [.supercollider, .score])
+        XCTAssertTrue(PaneLayout.initial.collapsed.isEmpty)
+    }
+
     func testLayoutsSavedBeforeCollapsingStillDecode() throws {
         let old = #"{"name":"W","axis":"columns","contents":["lilypond","score"],"fractions":[0.4,0.6],"focused":1}"#
         let l = try JSONDecoder().decode(PaneLayout.self, from: Data(old.utf8))

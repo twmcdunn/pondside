@@ -73,7 +73,7 @@ final class PondsideAppDelegate: NSObject, NSApplicationDelegate, NSMenuItemVali
     func applicationWillTerminate(_ notification: Notification) {
         AgentLog.shared.flush()
         AppRPC.shared.stop()
-        controllers.forEach { $0.score.flushPendingSaves(); $0.flushSuperCollider() }
+        controllers.forEach { $0.score.flushPendingSaves(); $0.flushSuperCollider(); $0.saveLayout() }
         SCLangHost.shared.shutdown()
         NoteAudition.shared.shutdown()
     }
