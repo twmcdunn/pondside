@@ -169,6 +169,10 @@ public struct PaneLayout: Codable, Hashable, Sendable {
         PaneLayout(name: "Terminal", contents: [.terminal, .score], fractions: [0.42, 0.58], focused: 0),
     ]
 
+    /// The layout a first launch opens with: the SuperCollider source on
+    /// the left, the score on the right. Later launches open the last one.
+    public static var initial: PaneLayout { presets.first { $0.name == "Electronics" } ?? presets[0] }
+
     public var focusedContent: PaneContent? { contents.indices.contains(focused) ? contents[focused] : nil }
 
     /// Moves focus to the next pane, wrapping.

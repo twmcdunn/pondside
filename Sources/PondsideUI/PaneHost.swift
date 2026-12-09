@@ -35,7 +35,7 @@ final class PaneHost: NSObject, NSSplitViewDelegate {
 
     /// The slot frames in `view`'s coordinates, nil for collapsed panes.
     func slotFrames(in view: NSView) -> [NSRect?] {
-        slots.map { $0.isHidden ? nil : $0.convert($0.bounds, to: view) }
+        slots.map { $0.superview == nil ? nil : $0.convert($0.bounds, to: view) }
     }
 
     func view(for content: PaneContent) -> NSView {
@@ -67,11 +67,30 @@ final class PaneHost: NSObject, NSSplitViewDelegate {
     }
 
     private func applyCollapsed() {
-        for (i, slot) in slots.enumerated() { slot.isHidden = layout.collapsed.contains(i) }
+        syncArranged()
         split.adjustSubviews()
-        // Dividers beside folded panes hide: redraw so none is left behind.
         split.needsDisplay = true
         collapseBar.needsLayout = true
+    }
+
+    /// Only open panes are in the split: a folded pane's slot leaves it, so
+    /// the split has one divider between each pair of open panes and none
+    /// is left at the window's edge (a hidden subview keeps its divider).
+    /// Open slots stay put, so the keyboard and scroll positions do too.
+    private func syncArranged() {
+        let open = slots.indices.filter { !layout.collapsed.contains($0) }.map { slots[$0] }
+        for s in split.arrangedSubviews where !open.contains(where: { $0 === s }) { s.removeFromSuperview() }
+        let total = split.isVertical ? split.bounds.width : split.bounds.height
+        for (k, slot) in open.enumerated() where slot.superview !== split {
+            // A returning pane comes back at its share of the window, not at
+            // zero; the split scales the others to make room.
+            if let i = slots.firstIndex(where: { $0 === slot }), layout.fractions.indices.contains(i), total > 0 {
+                let extent = max(200, (total * layout.fractions[i]).rounded())
+                slot.setFrameSize(split.isVertical ? NSSize(width: extent, height: split.bounds.height)
+                                                   : NSSize(width: split.bounds.width, height: extent))
+            }
+            split.insertArrangedSubview(slot, at: k)
+        }
     }
 
     /// The pane holding `view` (e.g. the first responder), if any.
@@ -87,7 +106,8 @@ final class PaneHost: NSObject, NSSplitViewDelegate {
     /// Records the dividers' positions in the layout (before saving it).
     func captureFractions() {
         let total = split.isVertical ? split.bounds.width : split.bounds.height
-        guard total > 0, slots.count == layout.contents.count, layout.collapsed.isEmpty else { return }
+        guard total > 0, slots.count == layout.contents.count, layout.collapsed.isEmpty,
+              split.arrangedSubviews.count == slots.count else { return }
         layout.fractions = slots.map { (split.isVertical ? $0.frame.width : $0.frame.height) / total }
     }
 
@@ -113,9 +133,9 @@ final class PaneHost: NSObject, NSSplitViewDelegate {
             return slot
         }
         split.isVertical = layout.axis == .columns
-        for s in slots { split.addArrangedSubview(s) }
+        syncArranged()
         fill()
-        for (i, slot) in slots.enumerated() { slot.isHidden = layout.collapsed.contains(i) }
+        split.needsDisplay = true
         collapseBar.refresh()
     }
 
@@ -145,14 +165,6 @@ final class PaneHost: NSObject, NSSplitViewDelegate {
             position += (total * f).rounded()
             split.setPosition(position, ofDividerAt: i)
         }
-    }
-
-    /// One divider between each pair of open panes: the divider beside a
-    /// folded pane goes with it, so no separator is left at the window edge.
-    func splitView(_ splitView: NSSplitView, shouldHideDividerAt i: Int) -> Bool {
-        let views = splitView.arrangedSubviews
-        guard views.indices.contains(i) else { return false }
-        return views[i].isHidden || !views[(i + 1)...].contains { !$0.isHidden }
     }
 
     func splitView(_ splitView: NSSplitView, constrainMinCoordinate proposedMinimumPosition: CGFloat, ofSubviewAt i: Int) -> CGFloat {

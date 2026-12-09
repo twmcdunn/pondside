@@ -7637,10 +7637,11 @@ extension DocumentWindowController: CommandResponder, NSMenuItemValidation {
            let layout = try? JSONDecoder().decode(PaneLayout.self, from: data), !layout.contents.isEmpty {
             return layout
         }
-        return PaneLayout.presets[0]
+        return PaneLayout.initial
     }
 
-    private func saveLayout() {
+    /// Saves the panes (and where their dividers are) for the next launch.
+    func saveLayout() {
         panes.captureFractions()
         if let data = try? JSONEncoder().encode(panes.layout) { UserDefaults.standard.set(data, forKey: Self.layoutKey) }
     }

@@ -1453,9 +1453,13 @@ the selected shared measure's definition.
   is saved with the layout (`PaneLayout`, older layouts decode without it);
   fractions keep the open arrangement and come back on expand. Presets and
   adding/removing a pane open everything. Stacked (rows) layouts line their
-  buttons up at the strip's trailing end. The divider beside a folded
-  pane hides with it (`shouldHideDividerAt`), and a button at the window's
-  leading edge stays clear of the traffic lights.
+  buttons up at the strip's trailing end. A folded pane's slot leaves the
+  split view (a hidden subview would keep its divider, a stray line at the
+  window's edge), so its divider goes with it; a button at the window's
+  leading edge stays clear of the traffic lights. The first launch opens
+  the Electronics layout (SuperCollider left, score right,
+  `PaneLayout.initial`); after that the window opens with the layout last
+  used, dividers included (saved on every change, on close and on quit).
 - **⌥ shortcuts are window-wide:** the window's key monitor runs a
   catalog command whose shortcut is ⌥ or ⌥⇧ plus a key (⌥C, ⌥B, ⌥⇧B, ⌥U,
   ⌥T, ⌥F, ⌥⇧F, ⌥H, ⌥N) before the first responder sees the key, so they work in the
